@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.assessment.mapper.UserMapper">
+
+    <select id="getUserByEmail"
+            resultType="com.example.assessment.model.User">
+        SELECT * FROM users where email =#{email}
+    </select>
+
+    <insert id="insertUser"
+            parameterType="com.example.assessment.model.User">
+        INSERT INTO users (name, email)
+        VALUES (#{name}, #{email})
+    </insert>
+    
+    <update id="updateUser"
+            parameterType="com.example.assessment.model.User">
+        update users set name = #{name}, email = #{email} where id =#{id}
+    </update>
+    
+    <select id="findAllWithPagination" parameterType="com.example.assessment.model.PaginationRequest" 
+            resultType="com.example.assessment.model.User">
+        SELECT * FROM users
+        <!--<where>
+            <if test="search != null and search != ''">
+                (name LIKE CONCAT('%', #{search}, '%') 
+                OR email LIKE CONCAT('%', #{search}, '%'))
+            </if>
+        </where>
+        ORDER BY ${sortBy} ${sortDirection}-->
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+</mapper>
